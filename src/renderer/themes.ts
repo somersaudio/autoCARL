@@ -4,7 +4,7 @@
 // for themes that include a background effect (digital-rain), so the canvas
 // shows through the cards subtly.
 
-export type ThemeId = 'default' | 'digital-rain' | 'constellation' | 'icy-camo' | 'for-the-girls' | 'city-view';
+export type ThemeId = 'default' | 'digital-rain' | 'constellation' | 'icy-camo' | 'for-the-girls' | 'city-view' | 'geocities';
 
 export type Theme = {
   id: ThemeId;
@@ -13,7 +13,7 @@ export type Theme = {
   // styles.css; anything you omit falls through to the original value.
   vars: Record<string, string>;
   // Which full-window canvas App.tsx mounts behind everything, if any.
-  backdrop?: 'rain' | 'stars' | 'camo' | 'sunset' | 'city';
+  backdrop?: 'rain' | 'stars' | 'camo' | 'sunset' | 'city' | 'geocities';
 };
 
 // Constellations leads: it's the default for fresh installs, the fallback for
@@ -107,6 +107,26 @@ export const THEMES: Theme[] = [
       '--border': 'rgba(255, 255, 255, 0.16)',
       '--text': '#ffffff',
       '--text-subtle': 'rgba(255, 255, 255, 0.66)',
+    },
+  },
+  {
+    // somersaudio.com's own look, a 1998 GeoCities page: a black,
+    // purple-tinted starfield tile, white Times, teal underlined links, and
+    // square panels edged in teal with the stars dimmed under them. The
+    // starfield and the type are in styles.css (search "GeoCities").
+    id: 'geocities',
+    name: 'GeoCities',
+    backdrop: 'geocities',
+    vars: {
+      '--bg': '#000000',   // the star tile's own black
+      '--panel': 'rgba(0, 0, 0, 0.6)',
+      '--panel-2': 'rgba(0, 0, 0, 0.78)',
+      '--border': '#008b8b',
+      '--text': '#ffffff',
+      '--text-subtle': '#c8c8dc',
+      // The site's teal (#008080), a hair lighter so it reads on black.
+      '--ct-gold': '#008b8b',
+      '--radius': '0px',
     },
   },
 ];

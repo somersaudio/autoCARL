@@ -197,6 +197,7 @@ export default function App() {
     : theme.backdrop === 'camo' ? <CamoField />
     : theme.backdrop === 'sunset' ? <SunsetField />
     : theme.backdrop === 'city' ? <CityBackdrop city={cityGig === undefined ? undefined : cityGig?.city ?? null} state={cityGig?.state ?? ''} />
+    : theme.backdrop === 'geocities' ? <div className="backdrop-canvas geo-stars" aria-hidden="true" />
     : null;
 
   // "I don't submit timesheets through C.A.R.L." — hides the Timesheet tab
