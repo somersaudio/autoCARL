@@ -14,6 +14,9 @@ export type Theme = {
   vars: Record<string, string>;
   // Which full-window canvas App.tsx mounts behind everything, if any.
   backdrop?: 'rain' | 'stars' | 'camo' | 'sunset' | 'city' | 'geocities';
+  // The header's CT logo as a 1990s AIM buddy icon (assets/logoCT-buddy.png)
+  // instead of the plain mark.
+  buddyLogo?: boolean;
 };
 
 // Constellations leads: it's the default for fresh installs, the fallback for
@@ -117,6 +120,7 @@ export const THEMES: Theme[] = [
     id: 'geocities',
     name: 'GeoCities',
     backdrop: 'geocities',
+    buddyLogo: true,
     vars: {
       '--bg': '#000000',   // the star tile's own black
       '--panel': 'rgba(0, 0, 0, 0.6)',

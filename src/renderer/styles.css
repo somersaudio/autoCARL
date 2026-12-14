@@ -2997,6 +2997,19 @@ a.featured-venue:hover .featured-venue-name {
   color: crimson;
 }
 
+/* The header's CT logo is a 1990s AIM buddy icon (scripts/ct-buddy-icon.py):
+   48x48 at its own size, the picture exactly that big inside the frame so
+   each pixel stays whole, hard pixels on high-density screens, and a sunken
+   Windows 95 frame like the one an IM window put around a buddy icon. */
+.ct-logo.ct-logo-buddy {
+  box-sizing: content-box;
+  width: 48px;
+  height: 48px;
+  border: 2px inset #c0c0c0;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
 /* The tab bars are square too, like everything on the page. */
 :root[data-theme="geocities"] .app-tabs,
 :root[data-theme="geocities"] .settings-tabs,

@@ -23,6 +23,7 @@ import { cityViewGig } from './city-view';
 import { isoDay } from './buddy-groups';
 import { applyTheme, findTheme } from './themes';
 import logoCT from './assets/logoCT.png';
+import logoBuddy from './assets/logoCT-buddy.png';
 
 type Tab = 'bookings' | 'timesheet' | 'expenses' | 'friends';
 
@@ -183,6 +184,10 @@ export default function App() {
   // -------- theme: apply CSS-var overrides whenever the selected theme changes
   const theme = findTheme(settings.theme);
   useEffect(() => { applyTheme(theme); }, [theme]);
+  const headerLogo = theme.buddyLogo
+    ? <img src={logoBuddy} alt="Creative Technology" className="ct-logo ct-logo-buddy" width={48} height={48} />
+    : <img src={logoCT} alt="Creative Technology" className="ct-logo" />;
+
   // City View's gig. Unknown (undefined) until the bookings are in, so the
   // last photo stays up instead of the fallback flashing past at launch; none
   // (null) when no one is logged in, so the login screen never shows where
@@ -674,7 +679,7 @@ export default function App() {
         {IS_WEB && <InstallBanner />}
         <div className="app">
           <div className="app-header">
-            <img src={logoCT} alt="Creative Technology" className="ct-logo" />
+            {headerLogo}
             <div className="app-subtitle">AUTOcarl</div>
           </div>
           <Setup status={status} onChange={setStatus} />
@@ -690,7 +695,7 @@ export default function App() {
     {IS_WEB && <InstallBanner />}
     <div className="app">
       <div className="app-header">
-        <img src={logoCT} alt="Creative Technology" className="ct-logo" />
+        {headerLogo}
         <div className="app-subtitle">AUTOcarl</div>
         <div className="app-tabs">
           <button
